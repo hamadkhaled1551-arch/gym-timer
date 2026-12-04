@@ -1,0 +1,27 @@
+{
+  "name": "مؤقت ومتابع النادي",
+  "short_name": "مؤقت النادي",
+  "description": "مؤقت راحة دقيق بين الجولات ومتابع أوزان وجلسات التمرين بدون تشتت",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

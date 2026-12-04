@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مؤقت النادي" />
+  <title>مؤقت ومتابع النادي</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1a2335;
+      --border: #243047;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-hover: #059669;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --radius: 18px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, select, textarea {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: calc(12px + var(--safe-top)) 14px calc(86px + var(--safe-bottom));
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .app-container {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      flex-wrap: wrap;
+    }
+
+    .session-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 11px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .session-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .session-pill.active .session-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s ease;
+      font-family: inherit;
+    }
+
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .icon-btn.install-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #03150e;
+      font-weight: 700;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Timer Section */
+    .timer-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--surface-2);
+      stroke-width: 12;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .timer-digits {
+      font-size: 3.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      line-height: 1;
+      direction: ltr;
+    }
+
+    .timer-status {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .timer-adjust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #03150e;
+      flex: 1;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      border-radius: 12px;
+    }
+
+    /* Presets */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+
+    .preset-btn .p-time {
+      font-size: 0.9rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .preset-btn .p-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .preset-btn.active .p-label {
+      color: #a7f3d0;
+    }
+
+    /* Exercise Logger */
+    .field-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .prev-record {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .steppers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stepper-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .step-btn:active { transform: scale(0.92); }
+
+    .step-input {
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      direction: ltr;
+    }
+
+    /* Logged Sets List */
+    .sets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .set-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .set-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .set-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .set-details {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: #f87171;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 10px;
+      font-size: 0.88rem;
+    }
+
+    /* History Card */
+    .history-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .history-date {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .history-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .history-lines {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px calc(10px + var(--safe-bottom));
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .nav-btn.finish-nav {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    /* Fullscreen Alarm Overlay */
+    .alarm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.96);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      animation: alarmPulse 1s infinite alternate;
+    }
+
+    .alarm-overlay.show { display: flex; }
+
+    @keyframes alarmPulse {
+      from { background: rgba(6, 78, 59, 0.96); }
+      to { background: rgba(16, 185, 129, 0.92); }
+    }
+
+    .alarm-icon {
+      font-size: 4rem;
+      margin-bottom: 12px;
+    }
+
+    .alarm-title {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .alarm-sub {
+      font-size: 1.05rem;
+      color: #ecfdf5;
+      margin: 0 0 28px;
+    }
+
+    .alarm-dismiss {
+      background: #ffffff;
+      color: #064e3b;
+      border: none;
+      border-radius: 18px;
+      padding: 18px 34px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      font-family: inherit;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      direction: ltr;
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .summary-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <button id="sessionBtn" class="session-pill" title="إيقاف/تشغيل ساعة التمرين">
+        <span class="session-dot"></span>
+        <span>الجلسة:</span>
+        <span id="sessionClock" style="direction:ltr;font-variant-numeric:tabular-nums;">00:00</span>
+      </button>
+
+      <div class="top-actions">
+        <button id="wakeBtn" class="icon-btn" title="إبقاء الشاشة مضاءة">☀️ الشاشة</button>
+        <button id="notifBtn" class="icon-btn" title="تفعيل إشعارات النظام">🔔</button>
+        <button id="testAlertBtn" class="icon-btn" title="تجربة الاهتزاز والصوت">⚡ تجربة</button>
+        <button id="installBtn" class="icon-btn install-btn" title="تثبيت كتطبيق">📲 تثبيت</button>
+      </div>
+    </div>
+
+    <!-- WORKOUT VIEW -->
+    <div id="workoutView">
+      <!-- Rest Timer Card -->
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="card-header">
+          <h2 class="card-title">⏱️ مؤقت الراحة</h2>
+          <span id="setsCounterBadge" class="badge">الجولات اليوم: 0</span>
+        </div>
+
+        <div class="timer-wrapper">
+          <div class="ring-box">
+            <svg class="ring-svg" viewBox="0 0 220 220">
+              <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+              <circle id="ringProgress" class="ring-progress" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="ring-center">
+              <div id="timerDigits" class="timer-digits">03:00</div>
+              <div id="timerStatus" class="timer-status">جاهز لبدء الراحة</div>
+            </div>
+          </div>
+
+          <!-- Presets -->
+          <div class="presets-grid" id="presetsGrid">
+            <button class="preset-btn" data-sec="60"><span class="p-time">1:00</span><span class="p-label">بطن/خفيف</span></button>
+            <button class="preset-btn" data-sec="90"><span class="p-time">1:30</span><span class="p-label">عزل</span></button>
+            <button class="preset-btn" data-sec="120"><span class="p-time">2:00</span><span class="p-label">متوسط</span></button>
+            <button class="preset-btn active" data-sec="180"><span class="p-time">3:00</span><span class="p-label">مركّب ثقيل</span></button>
+            <button class="preset-btn" data-sec="240"><span class="p-time">4:00</span><span class="p-label">ثقيل جداً</span></button>
+          </div>
+
+          <!-- Main Controls -->
+          <div class="timer-adjust">
+            <button id="minus15Btn" class="btn btn-secondary btn-sm" style="direction:ltr;">-15s</button>
+            <button id="startPauseBtn" class="btn btn-primary">▶ ابدأ الراحة</button>
+            <button id="resetTimerBtn" class="btn btn-secondary btn-sm">↺</button>
+            <button id="plus15Btn" class="btn btn-secondary btn-sm" style="direction:ltr;">+15s</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Set Logger Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏋️ تسجيل الجولة والوزن</h2>
+          <span id="volumeBadge" class="badge">الحجم: 0 كجم</span>
+        </div>
+
+        <div class="quick-chips" id="exerciseChips"></div>
+
+        <div class="field-row">
+          <input id="exerciseInput" class="input-field" type="text" placeholder="اسم التمرين (مثلاً: بنش برس، هامر كيرل...)" />
+        </div>
+
+        <div id="prevRecordBox" class="prev-record hidden">
+          <span id="prevLastText"></span>
+          <span id="prevBestText"></span>
+        </div>
+
+        <div class="steppers-grid">
+          <div class="stepper-box">
+            <span class="stepper-label">الوزن (كجم)</span>
+            <div class="stepper-controls">
+              <button class="step-btn" id="wMinusBtn">-</button>
+              <input id="weightInput" class="step-input" type="number" step="0.5" min="0" value="40" />
+              <button class="step-btn" id="wPlusBtn">+</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <span class="stepper-label">العدات</span>
+            <div class="stepper-controls">
+              <button class="step-btn" id="rMinusBtn">-</button>
+              <input id="repsInput" class="step-input" type="number" step="1" min="1" value="10" />
+              <button class="step-btn" id="rPlusBtn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="logAndRestBtn" class="btn btn-primary" style="width:100%; padding:14px;">
+          ✅ تسجيل الجولة وبدء الراحة
+        </button>
+
+        <div id="todaySetsList" class="sets-list"></div>
+      </div>
+    </div>
+
+    <!-- HISTORY VIEW -->
+    <div id="historyView" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📚 سجل التمارين السابقة</h2>
+          <button id="clearHistoryBtn" class="btn btn-danger btn-sm">مسح السجل</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button id="navWorkout" class="nav-btn active">🏋️ التمرين</button>
+      <button id="navHistory" class="nav-btn">📚 السجل</button>
+      <button id="navFinish" class="nav-btn finish-nav">🏁 إنهاء الجلسة</button>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Alarm Overlay -->
+  <div id="alarmOverlay" class="alarm-overlay">
+    <div class="alarm-icon">⏰💪</div>
+    <h1 class="alarm-title">انتهت الراحة!</h1>
+    <p class="alarm-sub">اترك الجوال وادخل الجولة التالية الآن</p>
+    <button id="dismissAlarmBtn" class="alarm-dismiss">ابدأ الجولة التالية</button>
+  </div>
+
+  <!-- Summary Modal -->
+  <div id="summaryModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">🏁 ملخص جلسة التمرين</h3>
+        <button id="closeSummaryBtn" class="icon-btn">✕</button>
+      </div>
+      <div class="summary-stats">
+        <div class="stat-box">
+          <div id="sumDuration" class="stat-val">00:00</div>
+          <div class="stat-lbl">مدة الجلسة</div>
+        </div>
+        <div class="stat-box">
+          <div id="sumSets" class="stat-val">0</div>
+          <div class="stat-lbl">مجموع الجولات</div>
+        </div>
+        <div class="stat-box">
+          <div id="sumVolume" class="stat-val">0</div>
+          <div class="stat-lbl">الحجم (كجم)</div>
+        </div>
+      </div>
+      <div id="summaryTextBox" class="summary-preview"></div>
+      <div class="modal-actions">
+        <button id="copySummaryBtn" class="btn btn-secondary" style="flex:1;">📋 نسخ الملخص</button>
+        <button id="saveFinishBtn" class="btn btn-primary" style="flex:1;">💾 حفظ وإنهاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Help Modal -->
+  <div id="installModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">📲 تثبيت التطبيق على جوالك</h3>
+        <button id="closeInstallBtn" class="icon-btn">✕</button>
+      </div>
+      <div style="font-size:0.9rem; color:#cbd5e1; line-height:1.7;">
+        <p style="margin-top:0;">عشان يشتغل بملء الشاشة وبدون شريط المتصفح:</p>
+        <p><strong>على أندرويد (Chrome):</strong><br>اضغط الثلاث نقاط فوق (⋮) ← اختر <strong>تثبيت التطبيق</strong> أو <strong>الإضافة إلى الشاشة الرئيسية</strong>.</p>
+        <p><strong>على آيفون (Safari):</strong><br>اضغط زر المشاركة أسفل الشاشة ← اختر <strong>إضافة إلى الصفحة الرئيسية</strong>.</p>
+      </div>
+      <button id="okInstallBtn" class="btn btn-primary" style="width:100%; margin-top:10px;">فهمت</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ---------- Service Worker Registration ----------
+    let swRegistration = null;
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          swRegistration = reg;
+        }).catch(() => {});
+      });
+    }
+
+    // ---------- Constants & Storage ----------
+    const STORAGE_KEYS = {
+      CURRENT_SETS: 'gym_current_sets_v1',
+      HISTORY: 'gym_history_v1',
+      RECORDS: 'gym_records_v1',
+      SESSION: 'gym_session_v1',
+      TIMER: 'gym_timer_v1'
+    };
+
+    const QUICK_EXERCISES = [
+      'بنش برس', 'صدر مائل دمبل', 'كتف جانبي', 'ترايسبس كيبل',
+      'سحب علوي', 'تجديف بار', 'هامر كيرل', 'بايسبس بار',
+      'سكوات', 'ديدليفت', 'دفع أرجل', 'بطن'
+    ];
+
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.19
+
+    // ---------- State ----------
+    let currentSets = loadJSON(STORAGE_KEYS.CURRENT_SETS, []);
+    let historyList = loadJSON(STORAGE_KEYS.HISTORY, []);
+    let exerciseRecords = loadJSON(STORAGE_KEYS.RECORDS, {});
+
+    let sessionState = loadJSON(STORAGE_KEYS.SESSION, {
+      running: false,
+      elapsedBeforeMs: 0,
+      startedAt: null
+    });
+
+    let timerState = loadJSON(STORAGE_KEYS.TIMER, {
+      durationSec: 180,
+      remainingSec: 180,
+      running: false,
+      endTime: null
+    });
+
+    let alarmActive = false;
+    let alarmInterval = null;
+    let wakeLock = null;
+    let wakeLockWanted = false;
+    let audioCtx = null;
+    let deferredPrompt = null;
+
+    // ---------- Helpers ----------
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function formatMMSS(totalSec) {
+      const s = Math.max(0, Math.ceil(totalSec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function formatSessionClock(ms) {
+      const totalSec = Math.floor(Math.max(0, ms) / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    // ---------- Audio & Vibration ----------
+    function unlockAudio() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch {}
+    }
+
+    function playBeepPattern() {
+      unlockAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const notes = [880, 1174.66, 1318.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.35, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.13);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.14);
+        });
+      } catch {}
+    }
+
+    function vibrateBurst() {
+      if ('vibrate' in navigator) {
+        try { navigator.vibrate([400, 150, 400, 150, 500]); } catch {}
+      }
+    }
+
+    function sendSystemNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const options = {
+        body,
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        vibrate: [400, 150, 400, 150, 500],
+        tag: 'gym-rest-done',
+        renotify: true,
+        requireInteraction: true
+      };
+      if (swRegistration && swRegistration.showNotification) {
+        swRegistration.showNotification(title, options).catch(() => {
+          try { new Notification(title, options); } catch {}
+        });
+      } else {
+        try { new Notification(title, options); } catch {}
+      }
+    }
+
+    function triggerAlarm() {
+      if (alarmActive) return;
+      alarmActive = true;
+      document.getElementById('alarmOverlay').classList.add('show');
+      playBeepPattern();
+      vibrateBurst();
+      sendSystemNotification('انتهت الراحة! ⏰', 'اترك الجوال وادخل الجولة التالية الآن 💪');
+
+      clearInterval(alarmInterval);
+      alarmInterval = setInterval(() => {
+        if (!alarmActive) return;
+        playBeepPattern();
+        vibrateBurst();
+      }, 2200);
+    }
+
+    function stopAlarm() {
+      alarmActive = false;
+      clearInterval(alarmInterval);
+      if ('vibrate' in navigator) {
+        try { navigator.vibrate(0); } catch {}
+      }
+      document.getElementById('alarmOverlay').classList.remove('show');
+    }
+
+    // ---------- Session Clock ----------
+    function ensureSessionStarted() {
+      if (!sessionState.running) {
+        sessionState.running = true;
+        sessionState.startedAt = Date.now();
+        saveJSON(STORAGE_KEYS.SESSION, sessionState);
+        renderSessionClock();
+      }
+    }
+
+    function getSessionElapsedMs() {
+      if (sessionState.running && sessionState.startedAt) {
+        return sessionState.elapsedBeforeMs + (Date.now() - sessionState.startedAt);
+      }
+      return sessionState.elapsedBeforeMs;
+    }
+
+    function toggleSessionClock() {
+      if (sessionState.running) {
+        sessionState.elapsedBeforeMs = getSessionElapsedMs();
+        sessionState.running = false;
+        sessionState.startedAt = null;
+        showToast('تم إيقاف ساعة الجلسة مؤقتاً');
+      } else {
+        sessionState.running = true;
+        sessionState.startedAt = Date.now();
+        showToast('تم تشغيل ساعة الجلسة');
+      }
+      saveJSON(STORAGE_KEYS.SESSION, sessionState);
+      renderSessionClock();
+    }
+
+    function renderSessionClock() {
+      const btn = document.getElementById('sessionBtn');
+      const clock = document.getElementById('sessionClock');
+      btn.classList.toggle('active', sessionState.running);
+      clock.textContent = formatSessionClock(getSessionElapsedMs());
+    }
+
+    // ---------- Rest Timer (Date.now accurate) ----------
+    function setTimerDuration(sec, autoStart = false) {
+      stopAlarm();
+      timerState.durationSec = Math.max(15, sec);
+      timerState.remainingSec = timerState.durationSec;
+      timerState.running = false;
+      timerState.endTime = null;
+      saveJSON(STORAGE_KEYS.TIMER, timerState);
+      updatePresetHighlight();
+      if (autoStart) startTimer();
+      else renderTimer();
+    }
+
+    function startTimer() {
+      unlockAudio();
+      stopAlarm();
+      ensureSessionStarted();
+      if (timerState.remainingSec <= 0) {
+        timerState.remainingSec = timerState.durationSec;
+      }
+      timerState.running = true;
+      timerState.endTime = Date.now() + timerState.remainingSec * 1000;
+      saveJSON(STORAGE_KEYS.TIMER, timerState);
+      renderTimer();
+    }
+
+    function pauseTimer() {
+      if (!timerState.running) return;
+      const leftMs = Math.max(0, timerState.endTime - Date.now());
+      timerState.remainingSec = leftMs / 1000;
+      timerState.running = false;
+      timerState.endTime = null;
+      saveJSON(STORAGE_KEYS.TIMER, timerState);
+      renderTimer();
+    }
+
+    function resetTimer() {
+      stopAlarm();
+      timerState.running = false;
+      timerState.endTime = null;
+      timerState.remainingSec = timerState.durationSec;
+      saveJSON(STORAGE_KEYS.TIMER, timerState);
+      renderTimer();
+    }
+
+    function adjustTimer(deltaSec) {
+      if (timerState.running) {
+        const leftSec = Math.max(0, (timerState.endTime - Date.now()) / 1000);
+        const newLeft = Math.max(5, leftSec + deltaSec);
+        timerState.endTime = Date.now() + newLeft * 1000;
+        if (newLeft > timerState.durationSec) timerState.durationSec = Math.ceil(newLeft);
+      } else {
+        timerState.durationSec = Math.max(15, timerState.durationSec + deltaSec);
+        timerState.remainingSec = timerState.durationSec;
+      }
+      saveJSON(STORAGE_KEYS.TIMER, timerState);
+      updatePresetHighlight();
+      renderTimer();
+    }
+
+    function updatePresetHighlight() {
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        const sec = Number(btn.dataset.sec);
+        btn.classList.toggle('active', sec === timerState.durationSec);
+      });
+    }
+
+    function renderTimer() {
+      let leftSec = timerState.remainingSec;
+      if (timerState.running && timerState.endTime) {
+        leftSec = Math.max(0, (timerState.endTime - Date.now()) / 1000);
+        if (leftSec <= 0) {
+          timerState.running = false;
+          timerState.endTime = null;
+          timerState.remainingSec = 0;
+          saveJSON(STORAGE_KEYS.TIMER, timerState);
+          triggerAlarm();
+        }
+      }
+
+      const digits = document.getElementById('timerDigits');
+      const status = document.getElementById('timerStatus');
+      const startBtn = document.getElementById('startPauseBtn');
+      const ring = document.getElementById('ringProgress');
+
+      digits.textContent = formatMMSS(leftSec);
+      const ratio = timerState.durationSec > 0 ? Math.min(1, Math.max(0, leftSec / timerState.durationSec)) : 0;
+      ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+
+      if (leftSec <= 10 && timerState.running) {
+        ring.style.stroke = '#f59e0b';
+      } else if (leftSec === 0) {
+        ring.style.stroke = '#ef4444';
+      } else {
+        ring.style.stroke = '#10b981';
+      }
+
+      if (timerState.running) {
+        status.textContent = 'جاري حساب الراحة...';
+        startBtn.textContent = '⏸ إيقاف مؤقت';
+      } else if (leftSec === 0) {
+        status.textContent = 'انتهى الوقت!';
+        startBtn.textContent = '▶ جولة جديدة';
+      } else if (leftSec < timerState.durationSec) {
+        status.textContent = 'متوقف مؤقتاً';
+        startBtn.textContent = '▶ استكمال';
+      } else {
+        status.textContent = 'جاهز لبدء الراحة';
+        startBtn.textContent = '▶ ابدأ الراحة';
+      }
+    }
+
+    // ---------- Screen Wake Lock ----------
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) {
+        showToast('متصفحك لا يدعم إبقاء الشاشة مضاءة');
+        return;
+      }
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLockWanted = true;
+        document.getElementById('wakeBtn').classList.add('on');
+        showToast('تم تفعيل إبقاء الشاشة مضاءة');
+        wakeLock.addEventListener('release', () => {
+          if (!wakeLockWanted) {
+            document.getElementById('wakeBtn').classList.remove('on');
+          }
+        });
+      } catch {
+        showToast('تعذر تفعيل إبقاء الشاشة');
+      }
+    }
+
+    async function toggleWakeLock() {
+      if (wakeLockWanted) {
+        wakeLockWanted = false;
+        if (wakeLock) {
+          try { await wakeLock.release(); } catch {}
+          wakeLock = null;
+        }
+        document.getElementById('wakeBtn').classList.remove('on');
+        showToast('تم إيقاف إبقاء الشاشة');
+      } else {
+        await requestWakeLock();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        renderTimer();
+        renderSessionClock();
+        if (wakeLockWanted && 'wakeLock' in navigator) {
+          navigator.wakeLock.request('screen').then((wl) => { wakeLock = wl; }).catch(() => {});
+        }
+      }
+    });
+
+    // ---------- Notifications Permission ----------
+    function updateNotifBtn() {
+      const btn = document.getElementById('notifBtn');
+      if ('Notification' in window && Notification.permission === 'granted') {
+        btn.classList.add('on');
+      } else {
+        btn.classList.remove('on');
+      }
+    }
+
+    async function toggleNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('الإشعارات غير مدعومة في هذا المتصفح');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        showToast('إشعارات النظام مفعّلة بالفعل 🔔');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotifBtn();
+      if (perm === 'granted') {
+        showToast('تم تفعيل إشعارات الخلفية بنجاح');
+      } else {
+        showToast('يرجى السماح بالإشعارات من إعدادات المتصفح');
+      }
+    }
+
+    // ---------- Exercise Logger & Records ----------
+    function renderQuickChips() {
+      const container = document.getElementById('exerciseChips');
+      const currentVal = document.getElementById('exerciseInput').value.trim();
+      container.innerHTML = '';
+      QUICK_EXERCISES.forEach((name) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (currentVal === name ? ' active' : '');
+        btn.textContent = name;
+        btn.onclick = () => {
+          document.getElementById('exerciseInput').value = name;
+          onExerciseChange();
+          renderQuickChips();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function onExerciseChange() {
+      const name = document.getElementById('exerciseInput').value.trim();
+      const box = document.getElementById('prevRecordBox');
+      if (!name || !exerciseRecords[name]) {
+        box.classList.add('hidden');
+        return;
+      }
+      const rec = exerciseRecords[name];
+      document.getElementById('prevLastText').textContent = `آخر مرة: ${rec.lastWeight} كجم × ${rec.lastReps} عدات`;
+      document.getElementById('prevBestText').textContent = `🏆 أعلى وزن: ${rec.bestWeight} كجم`;
+      box.classList.remove('hidden');
+
+      document.getElementById('weightInput').value = rec.lastWeight;
+      document.getElementById('repsInput').value = rec.lastReps;
+    }
+
+    function logSetAndStartRest() {
+      unlockAudio();
+      ensureSessionStarted();
+      const name = document.getElementById('exerciseInput').value.trim() || 'تمرين عام';
+      const weight = Math.max(0, parseFloat(document.getElementById('weightInput').value) || 0);
+      const reps = Math.max(1, parseInt(document.getElementById('repsInput').value, 10) || 1);
+
+      const entry = {
+        id: Date.now(),
+        exercise: name,
+        weight,
+        reps,
+        time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      currentSets.unshift(entry);
+      saveJSON(STORAGE_KEYS.CURRENT_SETS, currentSets);
+
+      const prev = exerciseRecords[name];
+      exerciseRecords[name] = {
+        lastWeight: weight,
+        lastReps: reps,
+        bestWeight: prev ? Math.max(prev.bestWeight, weight) : weight
+      };
+      saveJSON(STORAGE_KEYS.RECORDS, exerciseRecords);
+
+      renderTodaySets();
+      onExerciseChange();
+      setTimerDuration(timerState.durationSec, true);
+      showToast(`تم تسجيل الجولة (${weight} كجم × ${reps}) وبدأت الراحة`);
+    }
+
+    function deleteSet(id) {
+      currentSets = currentSets.filter((s) => s.id !== id);
+      saveJSON(STORAGE_KEYS.CURRENT_SETS, currentSets);
+      renderTodaySets();
+    }
+
+    function getTotalVolume(sets) {
+      return sets.reduce((sum, s) => sum + (s.weight * s.reps), 0);
+    }
+
+    function renderTodaySets() {
+      const list = document.getElementById('todaySetsList');
+      const countBadge = document.getElementById('setsCounterBadge');
+      const volBadge = document.getElementById('volumeBadge');
+
+      countBadge.textContent = `الجولات اليوم: ${currentSets.length}`;
+      volBadge.textContent = `الحجم: ${Math.round(getTotalVolume(currentSets)).toLocaleString('en-US')} كجم`;
+
+      if (currentSets.length === 0) {
+        list.innerHTML = '<div class="empty-state">لم تسجل أي جولة بعد. اختر التمرين واضغط "تسجيل الجولة وبدء الراحة".</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      currentSets.forEach((s, idx) => {
+        const setNum = currentSets.length - idx;
+        const item = document.createElement('div');
+        item.className = 'set-item';
+        item.innerHTML = `
+          <div class="set-meta">
+            <span class="set-name">#${setNum} • ${escapeHTML(s.exercise)}</span>
+            <span class="set-details">${s.weight} كجم × ${s.reps} عدات • ${s.time}</span>
+          </div>
+          <button class="del-btn" data-id="${s.id}">حذف</button>
+        `;
+        item.querySelector('.del-btn').onclick = () => deleteSet(s.id);
+        list.appendChild(item);
+      });
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // ---------- Summary & History ----------
+    function buildSummaryText() {
+      const dateStr = new Date().toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
+      const dur = formatSessionClock(getSessionElapsedMs());
+      const vol = Math.round(getTotalVolume(currentSets));
+
+      const grouped = {};
+      [...currentSets].reverse().forEach((s) => {
+        if (!grouped[s.exercise]) grouped[s.exercise] = [];
+        grouped[s.exercise].push(`${s.weight}كجم×${s.reps}`);
+      });
+
+      let lines = [
+        `🏋️ ملخص تمرين النادي — ${dateStr}`,
+        `⏱️ المدة: ${dur} | 🔢 الجولات: ${currentSets.length} | 💪 الحجم: ${vol} كجم`,
+        ''
+      ];
+
+      Object.entries(grouped).forEach(([ex, arr]) => {
+        lines.push(`• ${ex} (${arr.length} جولات): ${arr.join(' ، ')}`);
+      });
+
+      if (currentSets.length === 0) {
+        lines.push('لا توجد جولات مسجلة في هذه الجلسة.');
+      }
+
+      return lines.join('\n');
+    }
+
+    function openSummaryModal() {
+      document.getElementById('sumDuration').textContent = formatSessionClock(getSessionElapsedMs());
+      document.getElementById('sumSets').textContent = currentSets.length;
+      document.getElementById('sumVolume').textContent = Math.round(getTotalVolume(currentSets)).toLocaleString('en-US');
+      document.getElementById('summaryTextBox').textContent = buildSummaryText();
+      document.getElementById('summaryModal').classList.add('show');
+    }
+
+    function saveAndFinishSession() {
+      if (currentSets.length === 0 && getSessionElapsedMs() < 5000) {
+        showToast('لا توجد بيانات لحفظها');
+        document.getElementById('summaryModal').classList.remove('show');
+        return;
+      }
+
+      const sessionObj = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString('ar-SA', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }),
+        duration: formatSessionClock(getSessionElapsedMs()),
+        totalSets: currentSets.length,
+        totalVolume: Math.round(getTotalVolume(currentSets)),
+        sets: [...currentSets].reverse()
+      };
+
+      historyList.unshift(sessionObj);
+      saveJSON(STORAGE_KEYS.HISTORY, historyList);
+
+      currentSets = [];
+      saveJSON(STORAGE_KEYS.CURRENT_SETS, currentSets);
+      sessionState = { running: false, elapsedBeforeMs: 0, startedAt: null };
+      saveJSON(STORAGE_KEYS.SESSION, sessionState);
+      resetTimer();
+      renderSessionClock();
+      renderTodaySets();
+      renderHistory();
+
+      document.getElementById('summaryModal').classList.remove('show');
+      showToast('تم حفظ الجلسة في السجل بنجاح 💪');
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyList');
+      if (historyList.length === 0) {
+        container.innerHTML = '<div class="empty-state">السجل فارغ حالياً. بعد إنهاء تمرينك اضغط "إنهاء الجلسة" لحفظه هنا.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      historyList.forEach((h) => {
+        const grouped = {};
+        (h.sets || []).forEach((s) => {
+          if (!grouped[s.exercise]) grouped[s.exercise] = [];
+          grouped[s.exercise].push(`${s.weight}كجم×${s.reps}`);
+        });
+
+        const linesHtml = Object.entries(grouped)
+          .map(([ex, arr]) => `<div>• <strong>${escapeHTML(ex)}</strong>: ${arr.join(' ، ')}</div>`)
+          .join('') || '<div>جلسة بدون تفاصيل أوزان</div>';
+
+        const card = document.createElement('div');
+        card.className = 'history-card';
+        card.innerHTML = `
+          <div class="history-head">
+            <span class="history-date">📅 ${escapeHTML(h.date)}</span>
+            <button class="del-btn" data-hid="${h.id}">حذف</button>
+          </div>
+          <div class="history-stats">
+            <span class="badge">⏱️ ${escapeHTML(h.duration)}</span>
+            <span class="badge">🔢 ${h.totalSets} جولات</span>
+            <span class="badge">💪 ${h.totalVolume} كجم</span>
+          </div>
+          <div class="history-lines">${linesHtml}</div>
+        `;
+        card.querySelector('.del-btn').onclick = () => {
+          historyList = historyList.filter((item) => item.id !== h.id);
+          saveJSON(STORAGE_KEYS.HISTORY, historyList);
+          renderHistory();
+        };
+        container.appendChild(card);
+      });
+    }
+
+    // ---------- Install PWA Prompt ----------
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    document.getElementById('installBtn').onclick = async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const res = await deferredPrompt.userChoice;
+        if (res.outcome === 'accepted') showToast('جاري تثبيت التطبيق...');
+        deferredPrompt = null;
+      } else {
+        document.getElementById('installModal').classList.add('show');
+      }
+    };
+
+    // ---------- Event Wiring ----------
+    document.getElementById('sessionBtn').onclick = toggleSessionClock;
+    document.getElementById('wakeBtn').onclick = toggleWakeLock;
+    document.getElementById('notifBtn').onclick = toggleNotificationPermission;
+
+    document.getElementById('testAlertBtn').onclick = () => {
+      unlockAudio();
+      playBeepPattern();
+      vibrateBurst();
+      showToast('تم تشغيل تنبيه تجريبي (صوت + اهتزاز)');
+    };
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.onclick = () => setTimerDuration(Number(btn.dataset.sec), false);
+    });
+
+    document.getElementById('startPauseBtn').onclick = () => {
+      if (timerState.running) pauseTimer();
+      else startTimer();
+    };
+    document.getElementById('resetTimerBtn').onclick = resetTimer;
+    document.getElementById('minus15Btn').onclick = () => adjustTimer(-15);
+    document.getElementById('plus15Btn').onclick = () => adjustTimer(15);
+
+    document.getElementById('dismissAlarmBtn').onclick = () => {
+      stopAlarm();
+      resetTimer();
+    };
+
+    document.getElementById('exerciseInput').addEventListener('input', () => {
+      onExerciseChange();
+      renderQuickChips();
+    });
+
+    document.getElementById('wMinusBtn').onclick = () => {
+      const el = document.getElementById('weightInput');
+      el.value = Math.max(0, (parseFloat(el.value) || 0) - 2.5);
+    };
+    document.getElementById('wPlusBtn').onclick = () => {
+      const el = document.getElementById('weightInput');
+      el.value = (parseFloat(el.value) || 0) + 2.5;
+    };
+    document.getElementById('rMinusBtn').onclick = () => {
+      const el = document.getElementById('repsInput');
+      el.value = Math.max(1, (parseInt(el.value, 10) || 1) - 1);
+    };
+    document.getElementById('rPlusBtn').onclick = () => {
+      const el = document.getElementById('repsInput');
+      el.value = (parseInt(el.value, 10) || 0) + 1;
+    };
+
+    document.getElementById('logAndRestBtn').onclick = logSetAndStartRest;
+
+    // Navigation
+    document.getElementById('navWorkout').onclick = () => {
+      document.getElementById('workoutView').classList.remove('hidden');
+      document.getElementById('historyView').classList.add('hidden');
+      document.getElementById('navWorkout').classList.add('active');
+      document.getElementById('navHistory').classList.remove('active');
+    };
+    document.getElementById('navHistory').onclick = () => {
+      renderHistory();
+      document.getElementById('workoutView').classList.add('hidden');
+      document.getElementById('historyView').classList.remove('hidden');
+      document.getElementById('navHistory').classList.add('active');
+      document.getElementById('navWorkout').classList.remove('active');
+    };
+    document.getElementById('navFinish').onclick = openSummaryModal;
+
+    document.getElementById('closeSummaryBtn').onclick = () => document.getElementById('summaryModal').classList.remove('show');
+    document.getElementById('saveFinishBtn').onclick = saveAndFinishSession;
+    document.getElementById('copySummaryBtn').onclick = async () => {
+      const txt = buildSummaryText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('تم نسخ الملخص للحافظة 📋');
+      } catch {
+        showToast('تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه');
+      }
+    };
+
+    document.getElementById('clearHistoryBtn').onclick = () => {
+      if (historyList.length === 0) return;
+      if (confirm('هل تريد مسح جميع التمارين المحفوظة في السجل؟')) {
+        historyList = [];
+        saveJSON(STORAGE_KEYS.HISTORY, historyList);
+        renderHistory();
+        showToast('تم مسح السجل');
+      }
+    };
+
+    document.getElementById('closeInstallBtn').onclick = () => document.getElementById('installModal').classList.remove('show');
+    document.getElementById('okInstallBtn').onclick = () => document.getElementById('installModal').classList.remove('show');
+
+    // ---------- Init & Loop ----------
+    updatePresetHighlight();
+    updateNotifBtn();
+    renderQuickChips();
+    renderTodaySets();
+    renderHistory();
+    renderTimer();
+    renderSessionClock();
+
+    setInterval(() => {
+      if (timerState.running) renderTimer();
+      if (sessionState.running) renderSessionClock();
+    }, 250);
+  </script>
+</body>
+</html>
