@@ -23,6 +23,7 @@
       --accent-soft: rgba(16, 185, 129, 0.16);
       --accent-hover: #059669;
       --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.16);
       --radius: 18px;
@@ -42,7 +43,7 @@
 
     body {
       margin: 0;
-      padding: calc(12px + var(--safe-top)) 14px calc(86px + var(--safe-bottom));
+      padding: calc(12px + var(--safe-top)) 14px calc(88px + var(--safe-bottom));
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
@@ -81,7 +82,7 @@
       padding: 6px 11px;
       color: var(--text);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       font-family: inherit;
     }
@@ -116,7 +117,7 @@
       color: var(--muted);
       border-radius: 12px;
       padding: 7px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -146,12 +147,18 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -168,8 +175,9 @@
       color: var(--muted);
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     /* Timer Section */
@@ -182,8 +190,8 @@
 
     .ring-box {
       position: relative;
-      width: 224px;
-      height: 224px;
+      width: 220px;
+      height: 220px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -220,7 +228,7 @@
     }
 
     .timer-digits {
-      font-size: 3.25rem;
+      font-size: 3.2rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 1px;
@@ -230,7 +238,7 @@
 
     .timer-status {
       margin-top: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -247,7 +255,7 @@
       border: none;
       border-radius: 14px;
       padding: 12px 16px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -282,7 +290,7 @@
 
     .btn-sm {
       padding: 9px 12px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       border-radius: 12px;
     }
 
@@ -310,13 +318,13 @@
     }
 
     .preset-btn .p-time {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       direction: ltr;
     }
 
     .preset-btn .p-label {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -341,19 +349,19 @@
       margin-bottom: 10px;
     }
 
-    .input-field {
+    .input-field, .select-field {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 12px;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-family: inherit;
       outline: none;
     }
 
-    .input-field:focus {
+    .input-field:focus, .select-field:focus {
       border-color: var(--accent);
     }
 
@@ -375,7 +383,7 @@
       color: var(--muted);
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -503,7 +511,7 @@
       background: transparent;
       border: none;
       color: #f87171;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       padding: 6px 8px;
@@ -514,8 +522,248 @@
     .empty-state {
       text-align: center;
       color: var(--muted);
-      padding: 20px 10px;
+      padding: 20px 12px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    /* Analytics Page Styles */
+    .segmented-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .kpi-delta {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .kpi-delta.up {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .kpi-delta.down {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+
+    .kpi-delta.flat {
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .metric-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .metric-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .metric-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .chart-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px 6px;
+      position: relative;
+    }
+
+    .chart-tooltip-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+    }
+
+    .chart-tooltip-bar strong {
+      color: #6ee7b7;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .result-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .res-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .res-lbl {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .res-val {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+    }
+
+    .res-val.gold { color: #fcd34d; }
+    .res-val.up { color: #6ee7b7; }
+    .res-val.down { color: #fca5a5; }
+
+    .pr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pr-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .pr-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pr-name {
+      font-weight: 700;
       font-size: 0.88rem;
+    }
+
+    .pr-date {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .pr-right {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .pr-weight {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    .pr-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .backup-actions .full-btn {
+      grid-column: span 2;
     }
 
     /* History Card */
@@ -536,12 +784,12 @@
 
     .history-date {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .history-stats {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
@@ -556,19 +804,18 @@
       gap: 4px;
     }
 
-    /* Bottom Nav */
+    /* Bottom Nav (4 items) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(17, 24, 39, 0.95);
+      background: rgba(17, 24, 39, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      padding: 8px 14px calc(10px + var(--safe-bottom));
+      padding: 8px 10px calc(10px + var(--safe-bottom));
       display: flex;
       justify-content: center;
-      gap: 10px;
       z-index: 40;
     }
 
@@ -576,8 +823,8 @@
       width: 100%;
       max-width: 520px;
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .nav-btn {
@@ -585,11 +832,12 @@
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 0.85rem;
+      padding: 9px 4px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
     }
 
     .nav-btn.active {
@@ -599,7 +847,7 @@
     }
 
     .nav-btn.finish-nav {
-      background: rgba(245, 158, 11, 0.14);
+      background: var(--amber-soft);
       border-color: rgba(245, 158, 11, 0.4);
       color: #fcd34d;
     }
@@ -626,23 +874,9 @@
       to { background: rgba(16, 185, 129, 0.92); }
     }
 
-    .alarm-icon {
-      font-size: 4rem;
-      margin-bottom: 12px;
-    }
-
-    .alarm-title {
-      font-size: 2rem;
-      font-weight: 900;
-      margin: 0 0 8px;
-      color: #ffffff;
-    }
-
-    .alarm-sub {
-      font-size: 1.05rem;
-      color: #ecfdf5;
-      margin: 0 0 28px;
-    }
+    .alarm-icon { font-size: 4rem; margin-bottom: 12px; }
+    .alarm-title { font-size: 2rem; font-weight: 900; margin: 0 0 8px; color: #ffffff; }
+    .alarm-sub { font-size: 1.05rem; color: #ecfdf5; margin: 0 0 28px; }
 
     .alarm-dismiss {
       background: #ffffff;
@@ -739,13 +973,16 @@
       color: #f8fafc;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: 0.25s ease;
       z-index: 120;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -777,7 +1014,7 @@
     <!-- WORKOUT VIEW -->
     <div id="workoutView">
       <!-- Rest Timer Card -->
-      <div class="card" style="margin-bottom: 14px;">
+      <div class="card">
         <div class="card-header">
           <h2 class="card-title">⏱️ مؤقت الراحة</h2>
           <span id="setsCounterBadge" class="badge">الجولات اليوم: 0</span>
@@ -795,7 +1032,6 @@
             </div>
           </div>
 
-          <!-- Presets -->
           <div class="presets-grid" id="presetsGrid">
             <button class="preset-btn" data-sec="60"><span class="p-time">1:00</span><span class="p-label">بطن/خفيف</span></button>
             <button class="preset-btn" data-sec="90"><span class="p-time">1:30</span><span class="p-label">عزل</span></button>
@@ -804,7 +1040,6 @@
             <button class="preset-btn" data-sec="240"><span class="p-time">4:00</span><span class="p-label">ثقيل جداً</span></button>
           </div>
 
-          <!-- Main Controls -->
           <div class="timer-adjust">
             <button id="minus15Btn" class="btn btn-secondary btn-sm" style="direction:ltr;">-15s</button>
             <button id="startPauseBtn" class="btn btn-primary">▶ ابدأ الراحة</button>
@@ -824,7 +1059,8 @@
         <div class="quick-chips" id="exerciseChips"></div>
 
         <div class="field-row">
-          <input id="exerciseInput" class="input-field" type="text" placeholder="اسم التمرين (مثلاً: بنش برس، هامر كيرل...)" />
+          <input id="exerciseInput" class="input-field" type="text" list="exerciseSuggestions" autocomplete="off" placeholder="اسم التمرين (مثلاً: بنش برس، هامر كيرل...)" />
+          <datalist id="exerciseSuggestions"></datalist>
         </div>
 
         <div id="prevRecordBox" class="prev-record hidden">
@@ -859,6 +1095,102 @@
       </div>
     </div>
 
+    <!-- ANALYTICS VIEW -->
+    <div id="analyticsView" class="hidden">
+      <!-- 1. Time Period Filter -->
+      <div class="segmented-bar" id="periodFilterBar">
+        <button class="seg-btn active" data-period="week">أسبوعي</button>
+        <button class="seg-btn" data-period="month">شهري</button>
+        <button class="seg-btn" data-period="all">الكل</button>
+      </div>
+
+      <!-- 2. KPI Summary Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">الجلسات</span>
+          <span id="kpiSessions" class="kpi-value">0</span>
+          <span id="kpiSessionsDelta" class="kpi-delta flat">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">الحجم (كجم)</span>
+          <span id="kpiVolume" class="kpi-value">0</span>
+          <span id="kpiVolumeDelta" class="kpi-delta flat">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">الجولات</span>
+          <span id="kpiSets" class="kpi-value">0</span>
+          <span id="kpiAvgDur" class="kpi-delta flat">متوسط 0د</span>
+        </div>
+      </div>
+
+      <!-- 3. Exercise Progression Line Chart -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📈 تطور أداء التمرين</h2>
+          <span id="lineCountBadge" class="badge">0 جلسات</span>
+        </div>
+
+        <select id="analyticsExerciseSelect" class="select-field"></select>
+
+        <div class="metric-tabs" id="metricTabs">
+          <button class="metric-btn active" data-metric="maxWeight">أعلى وزن</button>
+          <button class="metric-btn" data-metric="est1rm">القوة (1RM)</button>
+          <button class="metric-btn" data-metric="volume">الحجم</button>
+        </div>
+
+        <div id="lineChartContainer"></div>
+        <div id="exerciseResultStrip" class="result-strip hidden">
+          <div class="res-box">
+            <div class="res-lbl">البداية</div>
+            <div id="resStart" class="res-val">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">آخر جلسة</div>
+            <div id="resLast" class="res-val">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">أعلى رقم PR</div>
+            <div id="resPR" class="res-val gold">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">التطور</div>
+            <div id="resGrowth" class="res-val">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Commitment & Volume Bar Chart -->
+      <div class="card">
+        <div class="card-header">
+          <h2 id="barChartTitle" class="card-title">📊 الحجم والالتزام</h2>
+          <span id="barChartSubtitle" class="badge">آخر 7 أيام</span>
+        </div>
+        <div id="barChartContainer"></div>
+      </div>
+
+      <!-- 5. Personal Records -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 أفضل أرقامك القياسية (PR)</h2>
+          <span id="prCountBadge" class="badge">0 تمارين</span>
+        </div>
+        <div id="prListContainer" class="pr-list"></div>
+      </div>
+
+      <!-- 6. Backup & Export -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">💾 النسخ الاحتياطي وتصدير البيانات</h2>
+        </div>
+        <div class="backup-actions">
+          <button id="exportJsonBtn" class="btn btn-secondary btn-sm">📤 تصدير نسخة (JSON)</button>
+          <button id="importJsonBtn" class="btn btn-secondary btn-sm">📥 استيراد نسخة</button>
+          <button id="exportCsvBtn" class="btn btn-primary btn-sm full-btn">📄 تصدير جدول التمارين (CSV لـ Excel)</button>
+          <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+
     <!-- HISTORY VIEW -->
     <div id="historyView" class="hidden">
       <div class="card">
@@ -871,12 +1203,13 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (4 Tabs) -->
   <nav class="bottom-nav">
     <div class="nav-inner">
       <button id="navWorkout" class="nav-btn active">🏋️ التمرين</button>
+      <button id="navAnalytics" class="nav-btn">📊 التحليل</button>
       <button id="navHistory" class="nav-btn">📚 السجل</button>
-      <button id="navFinish" class="nav-btn finish-nav">🏁 إنهاء الجلسة</button>
+      <button id="navFinish" class="nav-btn finish-nav">🏁 إنهاء</button>
     </div>
   </nav>
 
@@ -946,7 +1279,7 @@
       });
     }
 
-    // ---------- Constants & Storage ----------
+    // ---------- Constants & Storage (v1-compatible keys) ----------
     const STORAGE_KEYS = {
       CURRENT_SETS: 'gym_current_sets_v1',
       HISTORY: 'gym_history_v1',
@@ -962,6 +1295,7 @@
     ];
 
     const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.19
+    const DAY_MS = 24 * 60 * 60 * 1000;
 
     // ---------- State ----------
     let currentSets = loadJSON(STORAGE_KEYS.CURRENT_SETS, []);
@@ -980,6 +1314,14 @@
       running: false,
       endTime: null
     });
+
+    let analyticsState = {
+      period: 'week', // 'week' | 'month' | 'all'
+      metric: 'maxWeight', // 'maxWeight' | 'est1rm' | 'volume'
+      selectedExercise: '',
+      selectedLineIndex: -1,
+      selectedBarIndex: -1
+    };
 
     let alarmActive = false;
     let alarmInterval = null;
@@ -1002,6 +1344,16 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     }
 
+    function normalizeExerciseName(str) {
+      return String(str || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
     function formatMMSS(totalSec) {
       const s = Math.max(0, Math.ceil(totalSec));
       const m = Math.floor(s / 60);
@@ -1018,13 +1370,44 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
+    function parseDurationToMs(durStr) {
+      if (!durStr || typeof durStr !== 'string') return 0;
+      const parts = durStr.split(':').map((n) => parseInt(n, 10) || 0);
+      if (parts.length === 3) return ((parts[0] * 3600) + (parts[1] * 60) + parts[2]) * 1000;
+      if (parts.length === 2) return ((parts[0] * 60) + parts[1]) * 1000;
+      return 0;
+    }
+
+    function calc1RM(weight, reps) {
+      const w = Number(weight) || 0;
+      const r = Math.max(1, Number(reps) || 1);
+      if (w <= 0) return 0;
+      if (r === 1) return Math.round(w * 10) / 10;
+      return Math.round(w * (1 + r / 30) * 10) / 10;
+    }
+
+    function formatShortDate(ts) {
+      const d = new Date(ts);
+      return `${d.getDate()}/${d.getMonth() + 1}`;
+    }
+
+    function formatArabicDate(ts) {
+      return new Date(ts).toLocaleDateString('ar-SA', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    function startOfDayTs(ts) {
+      const d = new Date(ts);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    }
+
     let toastTimeout;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2300);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     // ---------- Audio & Vibration ----------
@@ -1152,7 +1535,7 @@
       clock.textContent = formatSessionClock(getSessionElapsedMs());
     }
 
-    // ---------- Rest Timer (Date.now accurate) ----------
+    // ---------- Rest Timer ----------
     function setTimerDuration(sec, autoStart = false) {
       stopAlarm();
       timerState.durationSec = Math.max(15, sec);
@@ -1337,12 +1720,34 @@
       }
     }
 
-    // ---------- Exercise Logger & Records ----------
+    // ---------- Exercise Autocomplete & Logger ----------
+    function getAllKnownExercises() {
+      const set = new Set();
+      Object.keys(exerciseRecords).forEach((k) => { if (normalizeExerciseName(k)) set.add(normalizeExerciseName(k)); });
+      currentSets.forEach((s) => { if (normalizeExerciseName(s.exercise)) set.add(normalizeExerciseName(s.exercise)); });
+      historyList.forEach((h) => {
+        (h.sets || []).forEach((s) => {
+          if (normalizeExerciseName(s.exercise)) set.add(normalizeExerciseName(s.exercise));
+        });
+      });
+      QUICK_EXERCISES.forEach((q) => set.add(q));
+      return Array.from(set);
+    }
+
+    function updateExerciseSuggestions() {
+      const dl = document.getElementById('exerciseSuggestions');
+      const all = getAllKnownExercises();
+      dl.innerHTML = all.map((name) => `<option value="${escapeHTML(name)}"></option>`).join('');
+    }
+
     function renderQuickChips() {
       const container = document.getElementById('exerciseChips');
-      const currentVal = document.getElementById('exerciseInput').value.trim();
+      const currentVal = normalizeExerciseName(document.getElementById('exerciseInput').value);
+      // Show recently used exercises first, then presets
+      const recent = Object.keys(exerciseRecords).reverse().slice(0, 8);
+      const chipsList = Array.from(new Set([...recent, ...QUICK_EXERCISES])).slice(0, 14);
       container.innerHTML = '';
-      QUICK_EXERCISES.forEach((name) => {
+      chipsList.forEach((name) => {
         const btn = document.createElement('button');
         btn.className = 'chip' + (currentVal === name ? ' active' : '');
         btn.textContent = name;
@@ -1356,7 +1761,7 @@
     }
 
     function onExerciseChange() {
-      const name = document.getElementById('exerciseInput').value.trim();
+      const name = normalizeExerciseName(document.getElementById('exerciseInput').value);
       const box = document.getElementById('prevRecordBox');
       if (!name || !exerciseRecords[name]) {
         box.classList.add('hidden');
@@ -1374,7 +1779,7 @@
     function logSetAndStartRest() {
       unlockAudio();
       ensureSessionStarted();
-      const name = document.getElementById('exerciseInput').value.trim() || 'تمرين عام';
+      const name = normalizeExerciseName(document.getElementById('exerciseInput').value) || 'تمرين عام';
       const weight = Math.max(0, parseFloat(document.getElementById('weightInput').value) || 0);
       const reps = Math.max(1, parseInt(document.getElementById('repsInput').value, 10) || 1);
 
@@ -1397,6 +1802,8 @@
       };
       saveJSON(STORAGE_KEYS.RECORDS, exerciseRecords);
 
+      updateExerciseSuggestions();
+      renderQuickChips();
       renderTodaySets();
       onExerciseChange();
       setTimerDuration(timerState.durationSec, true);
@@ -1410,7 +1817,7 @@
     }
 
     function getTotalVolume(sets) {
-      return sets.reduce((sum, s) => sum + (s.weight * s.reps), 0);
+      return (sets || []).reduce((sum, s) => sum + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0);
     }
 
     function renderTodaySets() {
@@ -1443,10 +1850,643 @@
       });
     }
 
-    function escapeHTML(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    // ---------- Analytics Engine ----------
+    function getAllSessionsForAnalytics() {
+      // Normalize saved history sessions (timestamp fallback to id for v1 sessions)
+      const list = historyList.map((h) => {
+        const ts = typeof h.timestamp === 'number' ? h.timestamp : (typeof h.id === 'number' && h.id > 1000000000000 ? h.id : Date.now());
+        const sets = h.sets || [];
+        const durMs = typeof h.durationMs === 'number' ? h.durationMs : parseDurationToMs(h.duration);
+        return {
+          id: h.id,
+          timestamp: ts,
+          date: h.date || formatArabicDate(ts),
+          durationMs: durMs,
+          totalSets: typeof h.totalSets === 'number' ? h.totalSets : sets.length,
+          totalVolume: typeof h.totalVolume === 'number' ? h.totalVolume : Math.round(getTotalVolume(sets)),
+          sets,
+          isLive: false
+        };
+      });
+
+      // Include active workout live if sets were logged today
+      if (currentSets.length > 0) {
+        const now = Date.now();
+        list.unshift({
+          id: 'live-session',
+          timestamp: now,
+          date: 'جلسة اليوم (جارية)',
+          durationMs: getSessionElapsedMs(),
+          totalSets: currentSets.length,
+          totalVolume: Math.round(getTotalVolume(currentSets)),
+          sets: [...currentSets].reverse(),
+          isLive: true
+        });
+      }
+
+      // Sort chronologically ascending for charts
+      return list.sort((a, b) => a.timestamp - b.timestamp);
+    }
+
+    function getPeriodBounds(period) {
+      const now = Date.now();
+      const todayEnd = startOfDayTs(now) + DAY_MS - 1;
+      if (period === 'week') {
+        const start = startOfDayTs(now) - 6 * DAY_MS;
+        const prevStart = start - 7 * DAY_MS;
+        const prevEnd = start - 1;
+        return { start, end: todayEnd, prevStart, prevEnd };
+      }
+      if (period === 'month') {
+        const start = startOfDayTs(now) - 29 * DAY_MS;
+        const prevStart = start - 30 * DAY_MS;
+        const prevEnd = start - 1;
+        return { start, end: todayEnd, prevStart, prevEnd };
+      }
+      return { start: 0, end: todayEnd, prevStart: null, prevEnd: null };
+    }
+
+    function formatDeltaPill(curr, prev, isPercent = true) {
+      if (prev === null || prev === undefined) return { text: 'الإجمالي', cls: 'flat' };
+      if (prev === 0 && curr === 0) return { text: '0%', cls: 'flat' };
+      if (prev === 0 && curr > 0) return { text: isPercent ? 'جديد ↗' : `+${curr} ↗`, cls: 'up' };
+      if (!isPercent) {
+        const diff = curr - prev;
+        if (diff > 0) return { text: `+${diff} ↗`, cls: 'up' };
+        if (diff < 0) return { text: `${diff} ↘`, cls: 'down' };
+        return { text: 'ثابت', cls: 'flat' };
+      }
+      const pct = Math.round(((curr - prev) / prev) * 100);
+      if (pct > 0) return { text: `+${pct}% ↗`, cls: 'up' };
+      if (pct < 0) return { text: `${pct}% ↘`, cls: 'down' };
+      return { text: '0%', cls: 'flat' };
+    }
+
+    function renderAnalytics() {
+      const allSessions = getAllSessionsForAnalytics();
+      const bounds = getPeriodBounds(analyticsState.period);
+
+      const inPeriod = allSessions.filter((s) => s.timestamp >= bounds.start && s.timestamp <= bounds.end);
+      const prevPeriod = bounds.prevStart !== null
+        ? allSessions.filter((s) => s.timestamp >= bounds.prevStart && s.timestamp <= bounds.prevEnd)
+        : null;
+
+      // 1. KPIs
+      const currSessCount = inPeriod.length;
+      const currVol = inPeriod.reduce((a, s) => a + s.totalVolume, 0);
+      const currSets = inPeriod.reduce((a, s) => a + s.totalSets, 0);
+      const totalDurMs = inPeriod.reduce((a, s) => a + (s.durationMs || 0), 0);
+      const avgDurMin = currSessCount > 0 ? Math.round((totalDurMs / currSessCount) / 60000) : 0;
+
+      document.getElementById('kpiSessions').textContent = currSessCount;
+      document.getElementById('kpiVolume').textContent = Math.round(currVol).toLocaleString('en-US');
+      document.getElementById('kpiSets').textContent = currSets;
+      document.getElementById('kpiAvgDur').textContent = `متوسط ${avgDurMin}د`;
+
+      const prevSessCount = prevPeriod ? prevPeriod.length : null;
+      const prevVol = prevPeriod ? prevPeriod.reduce((a, s) => a + s.totalVolume, 0) : null;
+
+      const dSess = formatDeltaPill(currSessCount, prevSessCount, false);
+      const sessDeltaEl = document.getElementById('kpiSessionsDelta');
+      sessDeltaEl.textContent = dSess.text;
+      sessDeltaEl.className = 'kpi-delta ' + dSess.cls;
+
+      const dVol = formatDeltaPill(currVol, prevVol, true);
+      const volDeltaEl = document.getElementById('kpiVolumeDelta');
+      volDeltaEl.textContent = dVol.text;
+      volDeltaEl.className = 'kpi-delta ' + dVol.cls;
+
+      // 2. Populate Exercise Selector
+      const exCounts = {};
+      allSessions.forEach((s) => {
+        (s.sets || []).forEach((st) => {
+          const name = normalizeExerciseName(st.exercise);
+          if (!name) return;
+          exCounts[name] = (exCounts[name] || 0) + 1;
+        });
+      });
+
+      const exercisesSorted = Object.keys(exCounts).sort((a, b) => exCounts[b] - exCounts[a]);
+      const selectEl = document.getElementById('analyticsExerciseSelect');
+
+      if (exercisesSorted.length === 0) {
+        selectEl.innerHTML = '<option value="">لا توجد تمارين مسجلة بعد</option>';
+        analyticsState.selectedExercise = '';
+      } else {
+        if (!analyticsState.selectedExercise || !exercisesSorted.includes(analyticsState.selectedExercise)) {
+          analyticsState.selectedExercise = exercisesSorted[0];
+        }
+        selectEl.innerHTML = exercisesSorted
+          .map((ex) => `<option value="${escapeHTML(ex)}" ${ex === analyticsState.selectedExercise ? 'selected' : ''}>${escapeHTML(ex)} (${exCounts[ex]} جولات)</option>`)
+          .join('');
+      }
+
+      // 3. Render Line Chart for Selected Exercise
+      renderExerciseLineChart(inPeriod, allSessions);
+
+      // 4. Render Commitment Bar Chart
+      renderCommitmentBarChart(inPeriod, allSessions);
+
+      // 5. Render Personal Records List
+      renderPRList(allSessions);
+    }
+
+    function renderExerciseLineChart(inPeriodSessions, allSessions) {
+      const container = document.getElementById('lineChartContainer');
+      const strip = document.getElementById('exerciseResultStrip');
+      const badge = document.getElementById('lineCountBadge');
+      const exName = analyticsState.selectedExercise;
+
+      if (!exName) {
+        badge.textContent = '0 جلسات';
+        strip.classList.add('hidden');
+        container.innerHTML = '<div class="empty-state">سجّل تمارينك في صفحة التمرين عشان يظهر لك منحنى تطور الأوزان والقوة هنا 📈</div>';
+        return;
+      }
+
+      // Extract per-session summary for chosen exercise within period
+      const points = [];
+      inPeriodSessions.forEach((sess) => {
+        const matching = (sess.sets || []).filter((st) => normalizeExerciseName(st.exercise) === exName);
+        if (matching.length === 0) return;
+
+        let maxWeight = 0;
+        let bestWeightReps = 0;
+        let max1rm = 0;
+        let best1rmSet = matching[0];
+        let volume = 0;
+
+        matching.forEach((st) => {
+          const w = Number(st.weight) || 0;
+          const r = Number(st.reps) || 1;
+          volume += w * r;
+          if (w > maxWeight || (w === maxWeight && r > bestWeightReps)) {
+            maxWeight = w;
+            bestWeightReps = r;
+          }
+          const e1 = calc1RM(w, r);
+          if (e1 > max1rm) {
+            max1rm = e1;
+            best1rmSet = st;
+          }
+        });
+
+        points.push({
+          ts: sess.timestamp,
+          shortDate: sess.isLive ? 'اليوم' : formatShortDate(sess.timestamp),
+          fullDate: sess.date,
+          maxWeight,
+          bestWeightReps,
+          est1rm: max1rm,
+          best1rmSet,
+          volume: Math.round(volume),
+          setsCount: matching.length
+        });
+      });
+
+      // Compute all-time PR for this exercise
+      let allTimePR = 0;
+      allSessions.forEach((sess) => {
+        (sess.sets || []).forEach((st) => {
+          if (normalizeExerciseName(st.exercise) === exName) {
+            const w = Number(st.weight) || 0;
+            if (w > allTimePR) allTimePR = w;
+          }
+        });
+      });
+
+      badge.textContent = `${points.length} جلسات`;
+
+      if (points.length === 0) {
+        strip.classList.add('hidden');
+        container.innerHTML = '<div class="empty-state">لم تسجل هذا التمرين في الفترة المحددة. جرّب تغيير الفلتر إلى <strong>شهري</strong> أو <strong>الكل</strong>.</div>';
+        return;
+      }
+
+      const metric = analyticsState.metric;
+      const metricUnit = metric === 'volume' ? 'كجم حجم' : (metric === 'est1rm' ? 'كجم (1RM)' : 'كجم');
+      const values = points.map((p) => p[metric]);
+
+      // Result strip calculations
+      const firstPt = points[0];
+      const lastPt = points[points.length - 1];
+      const firstVal = firstPt[metric];
+      const lastVal = lastPt[metric];
+
+      document.getElementById('resStart').textContent = metric === 'maxWeight'
+        ? `${firstPt.maxWeight}×${firstPt.bestWeightReps}`
+        : `${firstVal}`;
+      document.getElementById('resLast').textContent = metric === 'maxWeight'
+        ? `${lastPt.maxWeight}×${lastPt.bestWeightReps}`
+        : `${lastVal}`;
+      document.getElementById('resPR').textContent = `🏆 ${allTimePR} كجم`;
+
+      const growthEl = document.getElementById('resGrowth');
+      if (points.length < 2 || firstVal === 0) {
+        growthEl.textContent = '—';
+        growthEl.className = 'res-val';
+      } else {
+        const pct = Math.round(((lastVal - firstVal) / firstVal) * 1000) / 10;
+        if (pct > 0) {
+          growthEl.textContent = `+${pct}% ↗`;
+          growthEl.className = 'res-val up';
+        } else if (pct < 0) {
+          growthEl.textContent = `${pct}% ↘`;
+          growthEl.className = 'res-val down';
+        } else {
+          growthEl.textContent = '0%';
+          growthEl.className = 'res-val';
+        }
+      }
+      strip.classList.remove('hidden');
+
+      // Ensure selected point index is valid (default to last point)
+      if (analyticsState.selectedLineIndex < 0 || analyticsState.selectedLineIndex >= points.length) {
+        analyticsState.selectedLineIndex = points.length - 1;
+      }
+      const activeIdx = analyticsState.selectedLineIndex;
+      const activePt = points[activeIdx];
+
+      // Build SVG
+      const W = 360, H = 185;
+      const padL = 42, padR = 16, padT = 16, padB = 28;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      let minV = Math.min(...values);
+      let maxV = Math.max(...values);
+      if (minV === maxV) {
+        minV = Math.max(0, minV - Math.max(5, minV * 0.15));
+        maxV = maxV + Math.max(5, maxV * 0.15);
+      } else {
+        const span = maxV - minV;
+        minV = Math.max(0, minV - span * 0.15);
+        maxV = maxV + span * 0.15;
+      }
+
+      const coords = points.map((p, idx) => {
+        const x = points.length === 1
+          ? padL + chartW / 2
+          : padL + (idx / (points.length - 1)) * chartW;
+        const y = padT + chartH - ((p[metric] - minV) / (maxV - minV)) * chartH;
+        return { x, y, p, idx };
+      });
+
+      // Grid lines (4 levels)
+      let gridSvg = '';
+      for (let i = 0; i <= 3; i++) {
+        const ratio = i / 3;
+        const y = padT + chartH - ratio * chartH;
+        const val = Math.round((minV + ratio * (maxV - minV)) * 10) / 10;
+        gridSvg += `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1f2937" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" fill="#94a3b8" font-size="10" text-anchor="end" direction="ltr">${val}</text>
+        `;
+      }
+
+      // Line & Area path
+      let lineSvg = '';
+      if (coords.length > 1) {
+        const linePts = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        const areaPath = `M ${coords[0].x.toFixed(1)},${(padT + chartH).toFixed(1)} ` +
+          coords.map((c) => `L ${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') +
+          ` L ${coords[coords.length - 1].x.toFixed(1)},${(padT + chartH).toFixed(1)} Z`;
+
+        lineSvg = `
+          <path d="${areaPath}" fill="url(#lineGrad)" />
+          <polyline fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${linePts}" />
+        `;
+      }
+
+      // X-axis labels (show up to 6 cleanly)
+      const step = Math.max(1, Math.ceil(coords.length / 6));
+      let xLabelsSvg = '';
+      coords.forEach((c, idx) => {
+        if (idx % step === 0 || idx === coords.length - 1) {
+          xLabelsSvg += `<text x="${c.x.toFixed(1)}" y="${H - 6}" fill="#94a3b8" font-size="10" text-anchor="middle" direction="ltr">${escapeHTML(c.p.shortDate)}</text>`;
+        }
+      });
+
+      // Data points with large tap targets
+      let dotsSvg = '';
+      coords.forEach((c) => {
+        const isActive = c.idx === activeIdx;
+        dotsSvg += `
+          <g class="line-point" data-idx="${c.idx}" style="cursor:pointer;">
+            ${isActive ? `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="9" fill="rgba(16,185,129,0.28)" />` : ''}
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isActive ? 5.2 : 3.8}" fill="${isActive ? '#34d399' : '#090d16'}" stroke="#10b981" stroke-width="2.4" />
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="15" fill="transparent" />
+          </g>
+        `;
+      });
+
+      const detailLine = metric === 'maxWeight'
+        ? `${activePt.maxWeight} كجم × ${activePt.bestWeightReps} عدات`
+        : (metric === 'est1rm'
+          ? `1RM: ${activePt.est1rm} كجم (${activePt.best1rmSet.weight}×${activePt.best1rmSet.reps})`
+          : `الحجم: ${activePt.volume.toLocaleString('en-US')} كجم (${activePt.setsCount} جولات)`);
+
+      const singleNote = points.length === 1
+        ? '<div style="font-size:0.74rem; color:#94a3b8; text-align:center; margin-top:4px;">سجّل جلسة أخرى لهذا التمرين عشان يظهر اتجاه المنحنى</div>'
+        : '';
+
+      container.innerHTML = `
+        <div class="chart-box">
+          <div class="chart-tooltip-bar">
+            <span>📅 ${escapeHTML(activePt.fullDate)}</span>
+            <strong>${escapeHTML(detailLine)}</strong>
+          </div>
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            ${gridSvg}
+            ${lineSvg}
+            ${xLabelsSvg}
+            ${dotsSvg}
+          </svg>
+          ${singleNote}
+        </div>
+      `;
+
+      container.querySelectorAll('.line-point').forEach((g) => {
+        g.addEventListener('click', () => {
+          analyticsState.selectedLineIndex = Number(g.dataset.idx);
+          renderExerciseLineChart(inPeriodSessions, allSessions);
+        });
+      });
+    }
+
+    function renderCommitmentBarChart(inPeriodSessions, allSessions) {
+      const container = document.getElementById('barChartContainer');
+      const titleEl = document.getElementById('barChartTitle');
+      const subEl = document.getElementById('barChartSubtitle');
+
+      const now = Date.now();
+      const todayStart = startOfDayTs(now);
+      let buckets = [];
+
+      if (analyticsState.period === 'week') {
+        titleEl.textContent = '📊 الحجم اليومي والالتزام';
+        subEl.textContent = 'آخر 7 أيام';
+        const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+        for (let i = 6; i >= 0; i--) {
+          const dStart = todayStart - i * DAY_MS;
+          const dEnd = dStart + DAY_MS - 1;
+          const sess = inPeriodSessions.filter((s) => s.timestamp >= dStart && s.timestamp <= dEnd);
+          const dObj = new Date(dStart);
+          buckets.push({
+            label: i === 0 ? 'اليوم' : dayNames[dObj.getDay()],
+            fullLabel: formatArabicDate(dStart),
+            volume: Math.round(sess.reduce((a, s) => a + s.totalVolume, 0)),
+            sessions: sess.length,
+            sets: sess.reduce((a, s) => a + s.totalSets, 0)
+          });
+        }
+      } else {
+        const numWeeks = analyticsState.period === 'month' ? 5 : 8;
+        titleEl.textContent = '📊 الحجم الأسبوعي والالتزام';
+        subEl.textContent = analyticsState.period === 'month' ? 'آخر 5 أسابيع' : 'آخر 8 أسابيع';
+        for (let i = numWeeks - 1; i >= 0; i--) {
+          const wEnd = todayStart + DAY_MS - 1 - (i * 7 * DAY_MS);
+          const wStart = wEnd - (7 * DAY_MS) + 1;
+          const src = analyticsState.period === 'all' ? allSessions : inPeriodSessions;
+          const sess = src.filter((s) => s.timestamp >= wStart && s.timestamp <= wEnd);
+          buckets.push({
+            label: i === 0 ? 'الحالي' : formatShortDate(wStart),
+            fullLabel: `${formatShortDate(wStart)} - ${formatShortDate(wEnd)}`,
+            volume: Math.round(sess.reduce((a, s) => a + s.totalVolume, 0)),
+            sessions: sess.length,
+            sets: sess.reduce((a, s) => a + s.totalSets, 0)
+          });
+        }
+      }
+
+      const maxVol = Math.max(...buckets.map((b) => b.volume), 0);
+      if (maxVol === 0) {
+        container.innerHTML = '<div class="empty-state">لا توجد جلسات في هذه الفترة لعرض أعمدة الحجم الأسبوعي.</div>';
+        return;
+      }
+
+      if (analyticsState.selectedBarIndex < 0 || analyticsState.selectedBarIndex >= buckets.length) {
+        // Default select the latest non-empty bucket
+        let lastNonZero = buckets.length - 1;
+        for (let i = buckets.length - 1; i >= 0; i--) {
+          if (buckets[i].volume > 0) { lastNonZero = i; break; }
+        }
+        analyticsState.selectedBarIndex = lastNonZero;
+      }
+
+      const activeIdx = analyticsState.selectedBarIndex;
+      const activeB = buckets[activeIdx];
+
+      const W = 360, H = 165;
+      const padL = 12, padR = 12, padT = 18, padB = 26;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+      const slotW = chartW / buckets.length;
+      const barW = Math.min(34, slotW * 0.62);
+
+      let barsSvg = '';
+      buckets.forEach((b, idx) => {
+        const cx = padL + idx * slotW + slotW / 2;
+        const ratio = maxVol > 0 ? b.volume / maxVol : 0;
+        const bh = b.volume > 0 ? Math.max(8, ratio * chartH) : 4;
+        const bx = cx - barW / 2;
+        const by = padT + chartH - bh;
+        const isActive = idx === activeIdx;
+
+        const fill = b.volume === 0
+          ? '#1e293b'
+          : (isActive ? '#34d399' : '#059669');
+
+        const topLabel = b.volume > 0
+          ? (b.volume >= 1000 ? `${(b.volume / 1000).toFixed(1)}k` : `${b.volume}`)
+          : '';
+
+        barsSvg += `
+          <g class="bar-col" data-idx="${idx}" style="cursor:pointer;">
+            <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${fill}" stroke="${isActive ? '#a7f3d0' : 'none'}" stroke-width="1.5" />
+            ${topLabel ? `<text x="${cx.toFixed(1)}" y="${(by - 5).toFixed(1)}" fill="${isActive ? '#6ee7b7' : '#94a3b8'}" font-size="9.5" font-weight="700" text-anchor="middle" direction="ltr">${topLabel}</text>` : ''}
+            <text x="${cx.toFixed(1)}" y="${H - 6}" fill="${isActive ? '#f8fafc' : '#94a3b8'}" font-size="9.5" font-weight="${isActive ? '700' : '500'}" text-anchor="middle">${escapeHTML(b.label)}</text>
+            <rect x="${(cx - slotW / 2).toFixed(1)}" y="${padT}" width="${slotW.toFixed(1)}" height="${chartH + padB}" fill="transparent" />
+          </g>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="chart-box">
+          <div class="chart-tooltip-bar">
+            <span>📅 ${escapeHTML(activeB.fullLabel)}</span>
+            <strong>${activeB.volume.toLocaleString('en-US')} كجم • ${activeB.sessions} جلسات • ${activeB.sets} جولة</strong>
+          </div>
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+            <line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="#243047" stroke-width="1" />
+            ${barsSvg}
+          </svg>
+        </div>
+      `;
+
+      container.querySelectorAll('.bar-col').forEach((g) => {
+        g.addEventListener('click', () => {
+          analyticsState.selectedBarIndex = Number(g.dataset.idx);
+          renderCommitmentBarChart(inPeriodSessions, allSessions);
+        });
+      });
+    }
+
+    function renderPRList(allSessions) {
+      const container = document.getElementById('prListContainer');
+      const badge = document.getElementById('prCountBadge');
+      const prMap = {};
+
+      allSessions.forEach((sess) => {
+        (sess.sets || []).forEach((st) => {
+          const name = normalizeExerciseName(st.exercise);
+          if (!name) return;
+          const w = Number(st.weight) || 0;
+          const r = Number(st.reps) || 1;
+          const e1 = calc1RM(w, r);
+
+          if (!prMap[name] || w > prMap[name].weight || (w === prMap[name].weight && r > prMap[name].reps)) {
+            prMap[name] = {
+              name,
+              weight: w,
+              reps: r,
+              est1rm: Math.max(e1, prMap[name] ? prMap[name].est1rm : 0),
+              date: sess.date,
+              ts: sess.timestamp
+            };
+          } else if (e1 > prMap[name].est1rm) {
+            prMap[name].est1rm = e1;
+          }
+        });
+      });
+
+      const list = Object.values(prMap).sort((a, b) => b.ts - a.ts);
+      badge.textContent = `${list.length} تمارين`;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">أرقامك القياسية (PR) لكل تمرين ستظهر هنا تلقائياً بعد أول جولة.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map((pr) => `
+        <div class="pr-item">
+          <div class="pr-left">
+            <span class="pr-name">${escapeHTML(pr.name)}</span>
+            <span class="pr-date">📅 ${escapeHTML(pr.date)}</span>
+          </div>
+          <div class="pr-right">
+            <span class="pr-weight">🏆 ${pr.weight} كجم × ${pr.reps}</span>
+            <span class="pr-sub">1RM التقديري: ${pr.est1rm} كجم</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Backup & Export (JSON / CSV) ----------
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportJSONBackup() {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        history: historyList,
+        records: exerciseRecords,
+        currentSets
+      };
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadBlob(JSON.stringify(payload, null, 2), `gym-backup-${stamp}.json`, 'application/json;charset=utf-8');
+      showToast('تم تحميل النسخة الاحتياطية (JSON) 💾');
+    }
+
+    function importJSONBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || (!Array.isArray(data.history) && typeof data.records !== 'object')) {
+            showToast('ملف النسخة الاحتياطية غير صالح');
+            return;
+          }
+          if (!confirm('سيتم استبدال السجل الحالي ببيانات الملف المستورد. هل تريد المتابعة؟')) return;
+          if (Array.isArray(data.history)) {
+            historyList = data.history;
+            saveJSON(STORAGE_KEYS.HISTORY, historyList);
+          }
+          if (data.records && typeof data.records === 'object') {
+            exerciseRecords = data.records;
+            saveJSON(STORAGE_KEYS.RECORDS, exerciseRecords);
+          }
+          if (Array.isArray(data.currentSets)) {
+            currentSets = data.currentSets;
+            saveJSON(STORAGE_KEYS.CURRENT_SETS, currentSets);
+          }
+          updateExerciseSuggestions();
+          renderQuickChips();
+          renderTodaySets();
+          renderHistory();
+          renderAnalytics();
+          showToast('تم استعادة بياناتك بنجاح ✅');
+        } catch {
+          showToast('تعذر قراءة ملف النسخة الاحتياطية');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSVData() {
+      const allSessions = getAllSessionsForAnalytics();
+      const rows = [['التاريخ', 'المدة', 'التمرين', 'الوزن (كجم)', 'العدات', 'الحجم (كجم)', '1RM التقديري']];
+      let count = 0;
+
+      allSessions.forEach((sess) => {
+        const isoDate = new Date(sess.timestamp).toISOString().slice(0, 10);
+        const dur = formatSessionClock(sess.durationMs || 0);
+        (sess.sets || []).forEach((st) => {
+          const w = Number(st.weight) || 0;
+          const r = Number(st.reps) || 1;
+          rows.push([
+            isoDate,
+            dur,
+            normalizeExerciseName(st.exercise),
+            w,
+            r,
+            Math.round(w * r * 10) / 10,
+            calc1RM(w, r)
+          ]);
+          count++;
+        });
+      });
+
+      if (count === 0) {
+        showToast('لا توجد جولات لتصديرها حالياً');
+        return;
+      }
+
+      const csvBody = rows
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\r\n');
+
+      const stamp = new Date().toISOString().slice(0, 10);
+      // UTF-8 BOM for proper Arabic rendering in Excel
+      downloadBlob('\uFEFF' + csvBody, `gym-workouts-${stamp}.csv`, 'text/csv;charset=utf-8');
+      showToast('تم تصدير جدول التمارين بصيغة CSV 📄');
     }
 
     // ---------- Summary & History ----------
@@ -1487,16 +2527,20 @@
     }
 
     function saveAndFinishSession() {
-      if (currentSets.length === 0 && getSessionElapsedMs() < 5000) {
+      const durMs = getSessionElapsedMs();
+      if (currentSets.length === 0 && durMs < 5000) {
         showToast('لا توجد بيانات لحفظها');
         document.getElementById('summaryModal').classList.remove('show');
         return;
       }
 
+      const now = Date.now();
       const sessionObj = {
-        id: Date.now(),
-        date: new Date().toLocaleDateString('ar-SA', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }),
-        duration: formatSessionClock(getSessionElapsedMs()),
+        id: now,
+        timestamp: now,
+        date: new Date(now).toLocaleDateString('ar-SA', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }),
+        duration: formatSessionClock(durMs),
+        durationMs: durMs,
         totalSets: currentSets.length,
         totalVolume: Math.round(getTotalVolume(currentSets)),
         sets: [...currentSets].reverse()
@@ -1513,15 +2557,16 @@
       renderSessionClock();
       renderTodaySets();
       renderHistory();
+      renderAnalytics();
 
       document.getElementById('summaryModal').classList.remove('show');
-      showToast('تم حفظ الجلسة في السجل بنجاح 💪');
+      showToast('تم حفظ الجلسة في السجل والتحليل 💪');
     }
 
     function renderHistory() {
       const container = document.getElementById('historyList');
       if (historyList.length === 0) {
-        container.innerHTML = '<div class="empty-state">السجل فارغ حالياً. بعد إنهاء تمرينك اضغط "إنهاء الجلسة" لحفظه هنا.</div>';
+        container.innerHTML = '<div class="empty-state">السجل فارغ حالياً. بعد إنهاء تمرينك اضغط "إنهاء" لحفظه هنا.</div>';
         return;
       }
 
@@ -1555,9 +2600,30 @@
           historyList = historyList.filter((item) => item.id !== h.id);
           saveJSON(STORAGE_KEYS.HISTORY, historyList);
           renderHistory();
+          renderAnalytics();
         };
         container.appendChild(card);
       });
+    }
+
+    // ---------- View Switching ----------
+    function switchView(viewName) {
+      document.getElementById('workoutView').classList.toggle('hidden', viewName !== 'workout');
+      document.getElementById('analyticsView').classList.toggle('hidden', viewName !== 'analytics');
+      document.getElementById('historyView').classList.toggle('hidden', viewName !== 'history');
+
+      document.getElementById('navWorkout').classList.toggle('active', viewName === 'workout');
+      document.getElementById('navAnalytics').classList.toggle('active', viewName === 'analytics');
+      document.getElementById('navHistory').classList.toggle('active', viewName === 'history');
+
+      if (viewName === 'analytics') {
+        analyticsState.selectedLineIndex = -1;
+        analyticsState.selectedBarIndex = -1;
+        renderAnalytics();
+      } else if (viewName === 'history') {
+        renderHistory();
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     // ---------- Install PWA Prompt ----------
@@ -1631,21 +2697,46 @@
     document.getElementById('logAndRestBtn').onclick = logSetAndStartRest;
 
     // Navigation
-    document.getElementById('navWorkout').onclick = () => {
-      document.getElementById('workoutView').classList.remove('hidden');
-      document.getElementById('historyView').classList.add('hidden');
-      document.getElementById('navWorkout').classList.add('active');
-      document.getElementById('navHistory').classList.remove('active');
-    };
-    document.getElementById('navHistory').onclick = () => {
-      renderHistory();
-      document.getElementById('workoutView').classList.add('hidden');
-      document.getElementById('historyView').classList.remove('hidden');
-      document.getElementById('navHistory').classList.add('active');
-      document.getElementById('navWorkout').classList.remove('active');
-    };
+    document.getElementById('navWorkout').onclick = () => switchView('workout');
+    document.getElementById('navAnalytics').onclick = () => switchView('analytics');
+    document.getElementById('navHistory').onclick = () => switchView('history');
     document.getElementById('navFinish').onclick = openSummaryModal;
 
+    // Analytics Controls
+    document.querySelectorAll('#periodFilterBar .seg-btn').forEach((btn) => {
+      btn.onclick = () => {
+        analyticsState.period = btn.dataset.period;
+        analyticsState.selectedLineIndex = -1;
+        analyticsState.selectedBarIndex = -1;
+        document.querySelectorAll('#periodFilterBar .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAnalytics();
+      };
+    });
+
+    document.getElementById('analyticsExerciseSelect').addEventListener('change', (e) => {
+      analyticsState.selectedExercise = e.target.value;
+      analyticsState.selectedLineIndex = -1;
+      renderAnalytics();
+    });
+
+    document.querySelectorAll('#metricTabs .metric-btn').forEach((btn) => {
+      btn.onclick = () => {
+        analyticsState.metric = btn.dataset.metric;
+        document.querySelectorAll('#metricTabs .metric-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAnalytics();
+      };
+    });
+
+    // Backup & Export
+    document.getElementById('exportJsonBtn').onclick = exportJSONBackup;
+    document.getElementById('importJsonBtn').onclick = () => document.getElementById('importFileInput').click();
+    document.getElementById('importFileInput').addEventListener('change', (e) => {
+      importJSONBackup(e.target.files[0]);
+      e.target.value = '';
+    });
+    document.getElementById('exportCsvBtn').onclick = exportCSVData;
+
+    // Modals & History
     document.getElementById('closeSummaryBtn').onclick = () => document.getElementById('summaryModal').classList.remove('show');
     document.getElementById('saveFinishBtn').onclick = saveAndFinishSession;
     document.getElementById('copySummaryBtn').onclick = async () => {
@@ -1664,6 +2755,7 @@
         historyList = [];
         saveJSON(STORAGE_KEYS.HISTORY, historyList);
         renderHistory();
+        renderAnalytics();
         showToast('تم مسح السجل');
       }
     };
@@ -1674,6 +2766,7 @@
     // ---------- Init & Loop ----------
     updatePresetHighlight();
     updateNotifBtn();
+    updateExerciseSuggestions();
     renderQuickChips();
     renderTodaySets();
     renderHistory();
