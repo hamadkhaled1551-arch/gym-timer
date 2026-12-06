@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gym-timer-v2';
+const CACHE_NAME = 'gym-timer-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -61,7 +61,10 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {
-        if ('focus' in client) return client.focus();
+        if ('focus' in client) {
+          client.postMessage({ type: 'STOP_ALARM' });
+          return client.focus();
+        }
       }
       if (self.clients.openWindow) return self.clients.openWindow('./');
     })
